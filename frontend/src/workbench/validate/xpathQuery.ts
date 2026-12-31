@@ -69,7 +69,7 @@ export function buildXPathQuery(source: string, lines: string[]): XPathQuery | n
           ? (node.parentNode as Element)
           : null;
 
-  const describe = (node: Node) => {
+  const describeNode = (node: Node) => {
     if (node.nodeType === Node.ELEMENT_NODE) {
       return `${pathOf(node as Element)} ${stateOf(node as Element)}`;
     }
@@ -108,7 +108,7 @@ export function buildXPathQuery(source: string, lines: string[]): XPathQuery | n
       nodes.push(node);
       matchLines.push(element === null ? null : (lineOf.get(element) ?? null));
     }
-    return { kind: "nodes", lines: matchLines, describe: (index) => describe(nodes[index] as Node) };
+    return { kind: "nodes", lines: matchLines, describe: (index) => describeNode(nodes[index] as Node) };
   };
 
   return { run, paths: [...paths] };
