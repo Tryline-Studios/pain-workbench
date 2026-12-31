@@ -30,7 +30,7 @@ dev = [
     "prek",
     "pytest",
     "ruff",
-    "ty==0.0.104",
+    "ty==1.5.0",
     "types-lxml>=2026.2.16",
 ]
 
