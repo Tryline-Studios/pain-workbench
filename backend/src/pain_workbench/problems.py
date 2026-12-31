@@ -164,4 +164,4 @@ def problem_openapi(app: FastAPI) -> None:
         assert app.openapi_schema is not None  # noqa: S101 - `build` caches the document it returns
         return app.openapi_schema
 
-    app.openapi = openapi  # ty: ignore[invalid-assignment] - the override FastAPI documents for customising
+    app.openapi = openapi  # the override FastAPI documents for customising
